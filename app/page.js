@@ -17,21 +17,21 @@ export default function Home() {
 
   // Fetch functions
   async function fetchCustomers() {
-    const res = await fetch("/api/customer");
+    const res = await fetch("/fin-customer/api/customer");
     setCustomers(await res.json());
   }
   async function fetchCategories() {
-    const res = await fetch("/api/category");
+    const res = await fetch("/fin-customer/api/category");
     setCategories(await res.json());
   }
   async function fetchProducts() {
-    const res = await fetch("/api/product");
+    const res = await fetch("/fin-customer/api/product");
     setProducts(await res.json());
   }
 
   // Create functions
   const createCustomer = async (data) => {
-    await fetch("/api/customer", {
+    await fetch("/fin-customer/api/customer", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
@@ -40,7 +40,7 @@ export default function Home() {
     fetchCustomers();
   };
   const createCategory = async (data) => {
-    await fetch("/api/category", {
+    await fetch("/fin-customer/api/category", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
@@ -49,7 +49,7 @@ export default function Home() {
     fetchCategories();
   };
   const createProduct = async (data) => {
-    await fetch("/api/product", {
+    await fetch("/fin-customer/api/product", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
@@ -61,17 +61,17 @@ export default function Home() {
   // Delete functions
   const deleteCustomer = (id) => async () => {
     if (!confirm("Are you sure?")) return;
-    await fetch(`/api/customer/${id}`, { method: "DELETE" });
+    await fetch(`/fin-customer/api/customer/${id}`, { method: "DELETE" });
     fetchCustomers();
   };
   const deleteCategory = (id) => async () => {
     if (!confirm("Are you sure?")) return;
-    await fetch(`/api/category/${id}`, { method: "DELETE" });
+    await fetch(`/fin-customer/api/category/${id}`, { method: "DELETE" });
     fetchCategories();
   };
   const deleteProduct = (id) => async () => {
     if (!confirm("Are you sure?")) return;
-    await fetch(`/api/product/${id}`, { method: "DELETE" });
+    await fetch(`/fin-customer/api/product/${id}`, { method: "DELETE" });
     fetchProducts();
   };
 
